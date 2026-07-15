@@ -1,0 +1,87 @@
+:root {
+    --gothic-purple: #5d1b82;
+    --gothic-dark: #120318;
+    --blood-red: #cc0000;
+    --gold: #ffcc00;
+}
+
+body {
+    margin: 0; 
+    background: radial-gradient(circle at 50% 50%, #2b0b3f 0%, #0d0414 60%, #000000 100%);
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden;
+}
+
+.game-container { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+
+.top-bar { 
+    display: flex; gap: 30px; background: rgba(0, 0, 0, 0.8); 
+    padding: 15px 30px; border-radius: 50px; 
+    border: 2px solid var(--gothic-purple); box-shadow: 0 0 20px rgba(93, 27, 130, 0.5); 
+    align-items: center;
+}
+.account-toggle { background: #000; padding: 5px; border-radius: 20px; display: flex; }
+.acc-btn { background: none; border: none; color: #777; padding: 5px 15px; cursor: pointer; font-weight: bold; }
+.acc-btn.active { background: var(--gothic-purple); color: white; border-radius: 15px; text-shadow: 0 0 5px white; }
+
+.balance-info { font-family: 'Arial', sans-serif; font-weight: bold; letter-spacing: 1px; display: flex; gap: 15px; align-items: center; }
+.win-display { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+.fs-display { color: #ff4d4d; text-shadow: 0 0 10px #ff0000; font-size: 1.2rem; background: rgba(204,0,0,0.2); padding: 5px 15px; border-radius: 15px; border: 1px solid var(--blood-red); animation: pulse 1s infinite alternate; }
+
+.slot-machine { 
+    position: relative; background: #000; padding: 12px; border-radius: 10px; 
+    border: 4px solid #1a0524; outline: 3px solid var(--gothic-purple);
+    box-shadow: 0 0 60px rgba(93, 27, 130, 0.7), inset 0 0 30px black; 
+    transition: 0.5s all;
+}
+
+/* Эффект для бонусной игры */
+.slot-machine.bonus-active {
+    outline: 3px solid var(--blood-red);
+    box-shadow: 0 0 80px rgba(204, 0, 0, 0.8), inset 0 0 50px rgba(204, 0, 0, 0.3);
+    border-color: #300000;
+}
+
+.reels-container { display: flex; gap: 10px; height: 360px; overflow: hidden; background: #05010a; border-radius: 5px; position: relative; }
+.reels-container::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.95) 100%);
+    pointer-events: none; z-index: 2;
+}
+
+.reel { width: 120px; position: relative; height: 360px; }
+.icons { position: absolute; width: 100%; bottom: 0; will-change: transform; }
+
+.icon { height: 120px; width: 120px; display: flex; justify-content: center; align-items: center; }
+.icon img { width: 85%; height: 85%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8)); }
+.text-sym { font-size: 3.5rem; font-weight: 900; font-family: 'Arial', sans-serif; text-shadow: 2px 2px 5px black; }
+.star { color: var(--gold); text-shadow: 0 0 20px var(--gold); animation: pulse 0.5s infinite alternate; }
+
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); filter: brightness(1.3); } }
+
+#lines-svg { position: absolute; inset: 10px; width: 640px; height: 360px; pointer-events: none; z-index: 10; }
+.line-path { fill: none; stroke-width: 4; stroke: rgba(204, 0, 0, 0.9); filter: drop-shadow(0 0 8px #ff0000); opacity: 0; }
+.line-path.active { opacity: 1; transition: opacity 0.2s; }
+
+.reel-teaser { background: rgba(93, 27, 130, 0.2); box-shadow: inset 0 0 50px var(--gothic-purple); z-index: 5; }
+
+.controls-wrapper { display: flex; flex-direction: column; gap: 15px; width: 100%; align-items: center; font-family: 'Arial', sans-serif; }
+.action-buttons { display: flex; gap: 10px; align-items: center; }
+.bet-box { display: flex; gap: 10px; align-items: center; background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 10px; border: 1px solid var(--gothic-purple); }
+
+button { cursor: pointer; border: none; font-weight: bold; border-radius: 8px; transition: 0.2s; letter-spacing: 1px; }
+.btn-toggle { background: #222; color: #888; padding: 15px 20px; font-size: 1rem; border: 1px solid #444; }
+.btn-toggle.active { background: rgba(204, 0, 0, 0.2); color: #ff4d4d; border-color: var(--blood-red); box-shadow: 0 0 15px rgba(204, 0, 0, 0.5); }
+
+.btn-main { background: var(--blood-red); color: white; padding: 15px 50px; font-size: 1.5rem; box-shadow: 0 4px 20px rgba(204, 0, 0, 0.6); border: 1px solid #ff4d4d; }
+.btn-main:hover { background: #ff1a1a; }
+.btn-buy { background: var(--gothic-purple); padding: 12px 30px; color: white; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(93, 27, 130, 0.5); }
+
+button:disabled { opacity: 0.4; filter: grayscale(1); cursor: not-allowed; }
+
+.hidden { display: none !important; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 100; }
+.modal-content { background: var(--gothic-dark); padding: 50px; border-radius: 15px; text-align: center; border: 2px solid var(--blood-red); box-shadow: 0 0 50px rgba(204, 0, 0, 0.4); white-space: pre-line; }
+.modal-content h2 { font-size: 3rem; color: var(--blood-red); margin-top: 0; text-shadow: 0 0 10px var(--blood-red); }
+.modal-content button { background: var(--blood-red); color: white; padding: 15px 40px; font-size: 1.2rem; margin-top: 20px; border-radius: 5px; }
